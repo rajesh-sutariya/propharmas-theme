@@ -1,0 +1,8 @@
+# Hostinger's git deployment leaves a .git folder inside this theme directory.
+# On a misconfigured server that would expose the full source history over HTTP,
+# so block it outright. Also blocks the editor/OS leftovers that sometimes get
+# committed by accident.
+RedirectMatch 404 /\.git
+<FilesMatch "^\.(git.*|env|DS_Store)$">
+	Require all denied
+</FilesMatch>
