@@ -1,11 +1,18 @@
 <?php
 /**
- * Product card in the loop.
+ * Product card in the loop — a 1:1 port of src/components/store/ProductCard.tsx.
  *
- * WooCommerce template override. Reproduces src/components/store/ProductCard.tsx:
- * badge pill, contained square image on a tinted well, title, short description,
- * star rating with count, "From" price range, stock line, and the
- * "View Pack Sizes" call to action.
+ * Badge pill, image on a tinted well, title, short description, stars with count,
+ * "From"/"Price" label, price, stock line and the "View Pack Sizes" button. The
+ * compact variant drops the button, exactly as `<ProductCard compact />` did on the
+ * related-products row and the homepage product rows.
+ *
+ * NOTE ON HOOKS
+ * This template deliberately fires none of the woocommerce_*_shop_loop_item hooks.
+ * The React card has no compare, wishlist or quick-view control, and those plugins
+ * inject through exactly those hooks — so on a page meant to be an exact copy of the
+ * React design, firing them would be wrong. functions.php also empties the hooks, so
+ * any loop rendered by other code matches this card.
  *
  * @package PowPills
  */
@@ -26,22 +33,18 @@ $powpills_badge     = powpills_product_badge( $product );
 $powpills_rating    = (float) $product->get_average_rating();
 $powpills_count     = (int) $product->get_review_count();
 $powpills_short     = powpills_card_excerpt( $product );
-$powpills_permalink = get_permalink( $product->get_id() );
+$powpills_permalink = (string) get_permalink( $product->get_id() );
 $powpills_in_stock  = $product->is_in_stock();
+$powpills_compact   = ! empty( $GLOBALS['powpills_card_compact'] );
 
-// "From" when the price varies across variations, matching the React card.
-$powpills_from = $product->is_type( 'variable' ) || $product->get_price() !== $product->get_regular_price();
+/*
+ * "From" when the price varies across variations, "Price" otherwise — the same
+ * test the React card made with `product.variants.length > 1`.
+ */
+$powpills_from = $product->is_type( 'variable' )
+	|| ( '' !== (string) $product->get_regular_price() && $product->get_price() !== $product->get_regular_price() );
 ?>
-<li <?php wc_product_class( 'pp-pcard', $product ); ?>>
-
-	<?php
-	/**
-	 * Kept so wishlist / quick-view plugins can still inject here.
-	 *
-	 * @hooked woocommerce_show_product_loop_sale_flash - 10
-	 */
-	do_action( 'woocommerce_before_shop_loop_item' );
-	?>
+<li <?php wc_product_class( 'pp-pcard' . ( $powpills_compact ? ' pp-pcard--compact' : '' ), $product ); ?>>
 
 	<?php if ( '' !== $powpills_badge ) : ?>
 		<span class="pp-badge <?php echo esc_attr( powpills_badge_class( $powpills_badge ) ); ?>">
@@ -51,7 +54,7 @@ $powpills_from = $product->is_type( 'variable' ) || $product->get_price() !== $p
 
 	<a
 		class="pp-pcard__media"
-		href="<?php echo esc_url( (string) $powpills_permalink ); ?>"
+		href="<?php echo esc_url( $powpills_permalink ); ?>"
 		aria-label="<?php echo esc_attr( $product->get_name() ); ?>"
 	>
 		<?php echo wp_kses_post( $product->get_image( 'woocommerce_thumbnail' ) ); ?>
@@ -59,7 +62,7 @@ $powpills_from = $product->is_type( 'variable' ) || $product->get_price() !== $p
 
 	<div class="pp-pcard__body">
 
-		<a class="pp-pcard__title" href="<?php echo esc_url( (string) $powpills_permalink ); ?>">
+		<a class="pp-pcard__title" href="<?php echo esc_url( $powpills_permalink ); ?>">
 			<?php echo esc_html( $product->get_name() ); ?>
 		</a>
 
@@ -67,14 +70,10 @@ $powpills_from = $product->is_type( 'variable' ) || $product->get_price() !== $p
 			<p class="pp-pcard__desc"><?php echo esc_html( wp_trim_words( $powpills_short, 14, '…' ) ); ?></p>
 		<?php endif; ?>
 
-		<?php if ( $powpills_count > 0 || $powpills_rating > 0 ) : ?>
-			<div class="pp-pcard__rating">
-				<?php powpills_the_stars( $powpills_rating > 0 ? $powpills_rating : 5.0 ); ?>
-				<?php if ( $powpills_count > 0 ) : ?>
-					<span class="pp-pcard__count">(<?php echo esc_html( (string) $powpills_count ); ?>)</span>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
+		<div class="pp-pcard__rating">
+			<?php powpills_the_stars( $powpills_rating ); ?>
+			<span class="pp-pcard__count">(<?php echo esc_html( number_format_i18n( $powpills_count ) ); ?>)</span>
+		</div>
 
 		<div class="pp-pcard__foot">
 			<p class="pp-pcard__pricelabel">
@@ -88,7 +87,7 @@ $powpills_from = $product->is_type( 'variable' ) || $product->get_price() !== $p
 			<?php if ( $powpills_in_stock ) : ?>
 				<p class="pp-pcard__stock">
 					<?php powpills_the_icon( 'shield-check', '', 14 ); ?>
-					<?php esc_html_e( 'In stock', 'powpills' ); ?>
+					<?php esc_html_e( 'In stock · ships in 24h', 'powpills' ); ?>
 				</p>
 			<?php else : ?>
 				<p class="pp-pcard__stock pp-pcard__stock--out">
@@ -96,22 +95,15 @@ $powpills_from = $product->is_type( 'variable' ) || $product->get_price() !== $p
 				</p>
 			<?php endif; ?>
 
-			<a class="pp-pcard__cta" href="<?php echo esc_url( (string) $powpills_permalink ); ?>">
-				<?php
-				echo $product->is_type( 'variable' )
-					? esc_html__( 'View Pack Sizes', 'powpills' )
-					: esc_html__( 'View Product', 'powpills' );
-				?>
-			</a>
+			<?php if ( ! $powpills_compact ) : ?>
+				<a class="pp-pcard__cta" href="<?php echo esc_url( $powpills_permalink ); ?>">
+					<?php
+					echo $product->is_type( 'variable' )
+						? esc_html__( 'View Pack Sizes', 'powpills' )
+						: esc_html__( 'View Product', 'powpills' );
+					?>
+				</a>
+			<?php endif; ?>
 		</div>
 	</div>
-
-	<?php
-	/**
-	 * Kept for plugin compatibility.
-	 *
-	 * @hooked woocommerce_template_loop_product_link_close - 5
-	 */
-	do_action( 'woocommerce_after_shop_loop_item' );
-	?>
 </li>

@@ -19,22 +19,22 @@ $powpills_stats = array_values( array_filter( array(
 	array(
 		'icon'  => 'users',
 		'value' => get_theme_mod( 'powpills_stat_customers', '' ),
-		'label' => __( 'Customers served', 'powpills' ),
+		'label' => __( 'Happy Customers', 'powpills' ),
 	),
 	array(
 		'icon'  => 'shield-check',
 		'value' => get_theme_mod( 'powpills_stat_products', '' ),
-		'label' => __( 'Products stocked', 'powpills' ),
+		'label' => __( 'Quality Products', 'powpills' ),
 	),
 	array(
 		'icon'  => 'map-pin',
 		'value' => get_theme_mod( 'powpills_stat_countries', '' ),
-		'label' => __( 'Countries delivered', 'powpills' ),
+		'label' => __( 'Countries Delivered', 'powpills' ),
 	),
 	array(
 		'icon'  => 'thumbs-up',
 		'value' => get_theme_mod( 'powpills_stat_feedback', '' ),
-		'label' => __( 'Positive feedback', 'powpills' ),
+		'label' => __( 'Positive Feedback', 'powpills' ),
 	),
 ), static fn( array $stat ): bool => '' !== $stat['value'] ) );
 
@@ -57,13 +57,13 @@ if ( ! $powpills_stats && ! $powpills_quote ) {
 					echo esc_html(
 						get_theme_mod(
 							'powpills_trust_title',
-							__( 'Trusted by customers worldwide', 'powpills' )
+							__( 'Trusted by thousands of customers worldwide', 'powpills' )
 						)
 					);
 					?>
 				</h2>
 				<p class="pp-trust__sub">
-					<?php esc_html_e( 'Quality products, clear pricing and tracked delivery.', 'powpills' ); ?>
+					<?php esc_html_e( 'Genuine medicines, honest pricing and tracked delivery — since day one.', 'powpills' ); ?>
 				</p>
 
 				<ul class="pp-trust__stats">

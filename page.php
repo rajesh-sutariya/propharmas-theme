@@ -34,11 +34,11 @@ while ( have_posts() ) :
 			) );
 			?>
 
-			<h1 class="pp-page__title" style="margin-top:1rem;"><?php the_title(); ?></h1>
+			<h1 class="pp-page__title pp-mt-4"><?php the_title(); ?></h1>
 
 			<?php if ( has_post_thumbnail() ) : ?>
-				<figure style="margin:1.5rem 0 0;">
-					<?php the_post_thumbnail( 'large', array( 'style' => 'border-radius:var(--radius-2xl);width:100%;' ) ); ?>
+				<figure class="pp-page__figure">
+					<?php the_post_thumbnail( 'large', array( 'class' => 'pp-page__thumb' ) ); ?>
 				</figure>
 			<?php endif; ?>
 

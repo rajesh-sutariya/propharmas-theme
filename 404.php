@@ -14,18 +14,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 <div class="pp-404">
-	<div style="max-width:28rem;">
+	<div class="pp-404__inner">
 		<p class="pp-404__code">404</p>
 
-		<h1 style="margin-top:1rem;font-size:1.25rem;font-weight:600;">
+		<h1 class="pp-404__title">
 			<?php esc_html_e( 'Page not found', 'powpills' ); ?>
 		</h1>
 
-		<p class="pp-mt-1 pp-muted" style="font-size:0.875rem;">
+		<p class="pp-404__text">
 			<?php esc_html_e( 'The page you are looking for does not exist or has been moved.', 'powpills' ); ?>
 		</p>
 
-		<div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+		<div class="pp-404__actions">
 			<a class="pp-btn pp-btn--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<?php esc_html_e( 'Go home', 'powpills' ); ?>
 			</a>
@@ -34,7 +34,7 @@ get_header();
 			</a>
 		</div>
 
-		<div style="margin-top:2rem;">
+		<div class="pp-404__search">
 			<?php get_search_form(); ?>
 		</div>
 	</div>

@@ -15,22 +15,22 @@ $powpills_steps = array(
 	array(
 		'icon'  => 'search',
 		'title' => __( 'Browse & select', 'powpills' ),
-		'text'  => __( 'Search by name, ingredient or condition, then choose the option that suits you.', 'powpills' ),
+		'text'  => __( 'Search by brand, salt or condition and pick the pack size that suits you.', 'powpills' ),
 	),
 	array(
 		'icon'  => 'lock',
 		'title' => __( 'Secure checkout', 'powpills' ),
-		'text'  => __( 'Pay through an encrypted checkout using your preferred method.', 'powpills' ),
+		'text'  => __( 'Pay through an encrypted checkout with the method you prefer.', 'powpills' ),
 	),
 	array(
 		'icon'  => 'truck',
-		'title' => __( 'Tracked delivery', 'powpills' ),
-		'text'  => __( 'We dispatch your order and send you a tracking number by email.', 'powpills' ),
+		'title' => __( 'Discreet delivery', 'powpills' ),
+		'text'  => __( 'We pack in plain boxes and send a tracking number the same day.', 'powpills' ),
 	),
 	array(
 		'icon'  => 'heart-pulse',
-		'title' => __( 'Reorder easily', 'powpills' ),
-		'text'  => __( 'Reorder from your account in a couple of clicks, and reach support any time.', 'powpills' ),
+		'title' => __( 'Stay on track', 'powpills' ),
+		'text'  => __( 'Reorder in one tap, and reach support 24/7 if anything changes.', 'powpills' ),
 	),
 );
 ?>
@@ -38,9 +38,9 @@ $powpills_steps = array(
 	<div class="pp-container">
 
 		<div class="pp-heading">
-			<h2 class="pp-heading__title"><?php esc_html_e( 'How it works', 'powpills' ); ?></h2>
+			<h2 class="pp-heading__title"><?php esc_html_e( 'How It Works', 'powpills' ); ?></h2>
 			<p class="pp-heading__subtitle">
-				<?php esc_html_e( 'Four steps from browsing to your doorstep', 'powpills' ); ?>
+				<?php esc_html_e( 'Four simple steps from browsing to your doorstep', 'powpills' ); ?>
 			</p>
 		</div>
 

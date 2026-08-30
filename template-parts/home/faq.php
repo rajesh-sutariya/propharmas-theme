@@ -20,28 +20,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $powpills_faqs = array(
 	array(
-		'q' => __( 'How long does delivery take?', 'powpills' ),
-		'a' => __( 'Delivery times depend on your destination and the shipping method chosen at checkout. Every order includes a tracking number.', 'powpills' ),
+		'q' => __( 'Is my order information kept private?', 'powpills' ),
+		'a' => __( 'Yes. Every order ships in plain, discreet packaging with no product information on the outside, and your details are never shared with third parties.', 'powpills' ),
 	),
 	array(
 		'q' => __( 'Are the products genuine?', 'powpills' ),
-		'a' => __( 'All products are sourced from licensed manufacturers and checked against batch and expiry details before dispatch.', 'powpills' ),
+		'a' => __( 'All products are sourced from trusted manufacturers and stored in our licensed facility before dispatch.', 'powpills' ),
+	),
+	array(
+		'q' => __( 'How long does delivery take?', 'powpills' ),
+		'a' => __( 'Standard delivery takes 7-14 business days depending on your location. Every order comes with a tracking number.', 'powpills' ),
 	),
 	array(
 		'q' => __( 'Can I return or exchange a product?', 'powpills' ),
-		'a' => __( 'Unopened products can be returned in line with our returns policy. Contact support and we will arrange a replacement or refund.', 'powpills' ),
+		'a' => __( 'Yes, our hassle-free return policy covers unopened products. Contact support within 30 days of delivery.', 'powpills' ),
 	),
 	array(
-		'q' => __( 'How is my personal information handled?', 'powpills' ),
-		'a' => __( 'Your details are used to process and deliver your order and are never sold to third parties. See our privacy policy for the full detail.', 'powpills' ),
+		'q' => __( 'Do you ship internationally?', 'powpills' ),
+		'a' => __( 'We deliver to more than 100 countries worldwide with trackable shipping.', 'powpills' ),
 	),
 	array(
-		'q' => __( 'Which payment methods can I use?', 'powpills' ),
-		'a' => __( 'The payment methods available to you are shown at checkout. All payments are processed over an encrypted connection.', 'powpills' ),
-	),
-	array(
-		'q' => __( 'How do I contact customer support?', 'powpills' ),
-		'a' => __( 'Our team is reachable by email and phone — the current details are listed in the footer of every page.', 'powpills' ),
+		/*
+		 * React printed a phone number here that contradicted the one in its own
+		 * support banner, so this points at the contact details in the footer instead
+		 * of hard-coding a third number that could also be wrong.
+		 */
+		'q' => __( 'How can I contact customer support?', 'powpills' ),
+		'a' => __( 'Our team is available 24/7 by live chat, email and phone. The current details are listed in the footer of every page and on our contact page.', 'powpills' ),
 	),
 );
 
@@ -69,7 +74,7 @@ $powpills_schema = array(
 <section class="pp-container pp-section">
 
 	<div class="pp-heading">
-		<h2 class="pp-heading__title"><?php esc_html_e( 'Frequently asked questions', 'powpills' ); ?></h2>
+		<h2 class="pp-heading__title"><?php esc_html_e( 'Frequently Asked Questions', 'powpills' ); ?></h2>
 	</div>
 
 	<div class="pp-faqs">

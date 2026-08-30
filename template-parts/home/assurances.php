@@ -19,28 +19,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 $powpills_assurances = array(
 	array(
 		'icon'  => 'badge-check',
-		'title' => __( 'Quality assured', 'powpills' ),
-		'sub'   => __( 'Sourced from licensed manufacturers', 'powpills' ),
+		'title' => __( 'Quality Assured', 'powpills' ),
+		'sub'   => __( 'Sourced from trusted manufacturers', 'powpills' ),
 	),
 	array(
 		'icon'  => 'tag',
-		'title' => __( 'Transparent pricing', 'powpills' ),
-		'sub'   => __( 'Clear price on every listing', 'powpills' ),
+		'title' => __( 'Affordable Prices', 'powpills' ),
+		'sub'   => __( 'Best prices on all medicines', 'powpills' ),
 	),
 	array(
 		'icon'  => 'globe',
-		'title' => __( 'Wide delivery', 'powpills' ),
-		'sub'   => __( 'See checkout for your region', 'powpills' ),
+		'title' => __( 'Worldwide Shipping', 'powpills' ),
+		'sub'   => __( 'Delivering to 100+ countries', 'powpills' ),
 	),
 	array(
 		'icon'  => 'credit-card',
-		'title' => __( 'Secure payments', 'powpills' ),
-		'sub'   => __( 'Encrypted, PCI-compliant checkout', 'powpills' ),
+		'title' => __( 'Multiple Payment Options', 'powpills' ),
+		'sub'   => __( 'Safe & secure payments', 'powpills' ),
 	),
 	array(
 		'icon'  => 'rotate-ccw',
-		'title' => __( 'Clear returns', 'powpills' ),
-		'sub'   => __( 'See our returns policy', 'powpills' ),
+		'title' => __( 'Easy Returns', 'powpills' ),
+		'sub'   => __( 'Hassle-free return policy', 'powpills' ),
 	),
 );
 ?>

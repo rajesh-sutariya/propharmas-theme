@@ -24,7 +24,7 @@ if ( $powpills_whatsapp ) {
 	$powpills_channels[] = array(
 		'icon'     => 'message',
 		'title'    => __( 'WhatsApp & live chat', 'powpills' ),
-		'sub'      => __( 'Usually the fastest reply', 'powpills' ),
+		'sub'      => __( 'Fastest replies, usually under 5 minutes', 'powpills' ),
 		'href'     => 'https://api.whatsapp.com/send?phone=' . rawurlencode( preg_replace( '/[^0-9]/', '', (string) $powpills_whatsapp ) ?? '' ),
 		'external' => true,
 	);
@@ -63,10 +63,10 @@ if ( ! $powpills_channels ) {
 				<?php esc_html_e( '24/7 support', 'powpills' ); ?>
 			</p>
 
-			<h2 class="pp-support__title"><?php esc_html_e( 'Need help? We are here for you', 'powpills' ); ?></h2>
+			<h2 class="pp-support__title"><?php esc_html_e( 'Need help? We\u2019re here for you', 'powpills' ); ?></h2>
 
 			<p class="pp-support__text">
-				<?php esc_html_e( 'Questions about a product, an option, or an order already on its way? Our team answers every message.', 'powpills' ); ?>
+				<?php esc_html_e( 'Questions about a product, a pack size or an order already on its way? Our team answers every message, every day of the year.', 'powpills' ); ?>
 			</p>
 		</div>
 

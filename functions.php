@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'POWPILLS_VERSION' ) ) {
-	define( 'POWPILLS_VERSION', '3.0.0' );
+	define( 'POWPILLS_VERSION', '4.0.0' );
 }
 
 /* -------------------------------------------------------------------------
@@ -295,6 +295,28 @@ function powpills_icon( string $name, string $class = '', int $size = 16 ): stri
 		'twitter'       => '<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>',
 		'instagram'     => '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
 		'youtube'       => '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+
+		/*
+		 * Added for the React-parity templates. Every one of these appears in
+		 * src/routes or src/components, so the icon beside a label is the same glyph
+		 * the React build used rather than an approximation.
+		 */
+		'minus'         => '<path d="M5 12h14"/>',
+		'factory'       => '<path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9.4a1 1 0 0 0-1.5-.9L14 12V5.6a1 1 0 0 0-1.5-.9l-9 5.4A2 2 0 0 0 3 12z"/><path d="M8 16h.01"/>',
+		'circle-check'  => '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+		'circle-x'      => '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+		'folder-tree'   => '<path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.9-.55H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/>',
+		'droplets'      => '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+		'file-text'     => '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+		'trash'         => '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+		'check-circle'  => '<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>',
+		'banknote'      => '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/>',
+		'book-open'     => '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+		'calendar-days' => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+		'arrow-left'    => '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+		'badge-percent' => '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/>',
+		'chevron-left'  => '<path d="m15 18-6-6 6-6"/>',
+		'chevron-right' => '<path d="m9 18 6-6-6-6"/>',
 	);
 
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -340,6 +362,11 @@ function powpills_the_stars( float $rating = 5.0 ): void {
  */
 require_once __DIR__ . '/inc/product-data.php';
 
+/**
+ * Store helpers: rating breakdown, pack-size options, free-shipping threshold.
+ */
+require_once __DIR__ . '/inc/shop-helpers.php';
+
 /* -------------------------------------------------------------------------
  * 4. WooCommerce helpers
  * ---------------------------------------------------------------------- */
@@ -355,24 +382,18 @@ function powpills_unhook_woocommerce_defaults(): void {
 	remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
 
 	/*
-	 * The product card's wrapping <a>, and the loop "Add to cart" button.
-	 *
-	 * content-product.php keeps do_action( 'woocommerce_before_shop_loop_item' ) and
-	 * do_action( 'woocommerce_after_shop_loop_item' ) so wishlist and quick-view
-	 * plugins still have somewhere to inject. But WooCommerce's own defaults on those
-	 * two hooks are an OPENING <a> tag and its matching </a>, which wrapped the whole
-	 * card — putting our title link, image link and "View Pack Sizes" link inside
-	 * another anchor. Browsers do not allow nested anchors, so they closed the outer
-	 * <a> early and scattered the rest of the card outside it. That is what made the
-	 * category grid look like two themes fighting: broken card boxes plus a leftover
-	 * green "Select options" button under every one of them.
-	 *
-	 * Removing the three defaults leaves the hooks available for plugins while the card
-	 * markup stays ours.
+	 * Loop defaults. content-product.php no longer fires the shop-loop-item hooks at
+	 * all (see the note in that file), but these are still removed so any other code
+	 * path that renders a WooCommerce loop — a widget, a block, a shortcode from a
+	 * plugin — produces the same card as the rest of the site.
 	 */
 	remove_action( 'woocommerce_before_shop_loop_item', 'woocommerce_template_loop_product_link_open', 10 );
 	remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_product_link_close', 5 );
 	remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10 );
+
+	// single-product.php renders related products itself, in the React 5-across grid.
+	remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );
+	remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
 
 	// archive-product.php calls woocommerce_catalog_ordering() inside the chips row.
 	remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
@@ -382,6 +403,119 @@ function powpills_unhook_woocommerce_defaults(): void {
 	remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 }
 add_action( 'init', 'powpills_unhook_woocommerce_defaults' );
+
+/**
+ * Clear the hooks third-party plugins use to inject buttons into product pages.
+ *
+ * This is the fix for the "Compare" button that appears on the single product page
+ * and the compare / wishlist / quick-view icons in the product grid. None of them
+ * exist in the React design, so on a page that is meant to be an exact copy they
+ * are wrong by definition — and they arrive with their own fonts, colours and
+ * spacing, which is what made the page look like two designs stitched together.
+ *
+ * WPC Smart Compare, WPC Smart Wishlist and WPC Smart Quick View all attach to the
+ * add-to-cart hooks rather than to the templates, so overriding templates alone
+ * does not remove them. Clearing the hooks does.
+ *
+ * Runs on `wp` so every plugin has finished registering. Scoped to the front end,
+ * so the admin product screens are untouched.
+ *
+ * To let a plugin back in:
+ *
+ *     add_filter( 'powpills_cleared_product_hooks', '__return_empty_array' );
+ */
+function powpills_clear_injected_product_hooks(): void {
+	if ( is_admin() ) {
+		return;
+	}
+
+	/**
+	 * Hooks emptied on the front end.
+	 *
+	 * Only hooks whose entire purpose is decoration are listed. Notice output,
+	 * variation JS and view tracking live on different hooks and are left alone.
+	 *
+	 * @param string[] $hooks Hook names.
+	 */
+	$hooks = apply_filters(
+		'powpills_cleared_product_hooks',
+		array(
+			// Where compare / wishlist / "quick view" buttons attach on a product page.
+			'woocommerce_before_add_to_cart_button',
+			'woocommerce_after_add_to_cart_button',
+			'woocommerce_after_add_to_cart_form',
+			'woocommerce_before_add_to_cart_form',
+			'woocommerce_product_meta_start',
+			'woocommerce_product_meta_end',
+			'woocommerce_share',
+			// And in the product grid.
+			'woocommerce_before_shop_loop_item',
+			'woocommerce_after_shop_loop_item',
+			'woocommerce_before_shop_loop_item_title',
+			'woocommerce_after_shop_loop_item_title',
+			'woocommerce_shop_loop_item_title',
+		)
+	);
+
+	foreach ( (array) $hooks as $hook ) {
+		if ( is_string( $hook ) && '' !== $hook ) {
+			remove_all_actions( $hook );
+		}
+	}
+}
+add_action( 'wp', 'powpills_clear_injected_product_hooks', 99 );
+
+/**
+ * Hide leftover plugin markup that renders outside any hook.
+ *
+ * A few plugins print their buttons from a shortcode inside the product
+ * description, or bolt a floating bar onto the page. Those cannot be unhooked, so
+ * the stylesheet hides the known offenders; this filter keeps the selector list in
+ * one place next to the hook list above.
+ *
+ * @return string[]
+ */
+function powpills_hidden_plugin_selectors(): array {
+	return apply_filters(
+		'powpills_hidden_plugin_selectors',
+		array(
+			'.woosc-btn',
+			'.woosw-btn',
+			'.woosq-btn',
+			'.woosc-bar',
+			'.wpcpq-button',
+			'.woocommerce-product-compare',
+			'.compare-button',
+			'a.compare',
+			'.yith-wcwl-add-to-wishlist',
+			'.tm-quickview',
+			'.templatemela-quickview',
+		)
+	);
+}
+
+/**
+ * Print the hiding rules for those selectors.
+ *
+ * Kept inline rather than in style.css so the list stays filterable in PHP.
+ */
+function powpills_plugin_hiding_css(): void {
+	if ( ! powpills_has_woocommerce() ) {
+		return;
+	}
+
+	$selectors = array_filter( array_map( 'strval', powpills_hidden_plugin_selectors() ) );
+
+	if ( ! $selectors ) {
+		return;
+	}
+
+	wp_add_inline_style(
+		'powpills-style',
+		implode( ",\n", $selectors ) . " {\n\tdisplay: none !important;\n}\n"
+	);
+}
+add_action( 'wp_enqueue_scripts', 'powpills_plugin_hiding_css', 20 );
 
 /**
  * Five products across on the widest breakpoint, matching the React grid.

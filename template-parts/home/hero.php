@@ -1,9 +1,19 @@
 <?php
 /**
- * Homepage hero — converted from src/components/home/Hero.tsx.
+ * Homepage hero — a port of src/components/home/Hero.tsx.
  *
- * Editable in Appearance → Customize, or by editing the defaults below.
- * Set a hero image via the `powpills_hero_image` theme mod (an attachment URL).
+ * Copy, button labels and the four trust cards match the React component exactly.
+ *
+ * Two things work differently, both because the React values were static:
+ *
+ *   - The background image is the **featured image of the page you set as your front
+ *     page**. There is no Customizer in this theme, so this is the one place a
+ *     background can be chosen from the ordinary editor. Set it in Pages → your home
+ *     page → Featured image. With no image the panel uses the brand gradient rather
+ *     than laying a dark scrim over nothing.
+ *   - The rating badge is built from real WooCommerce review data. React hard-coded
+ *     "Rated 4.8 / 5 by 10,000+ customers"; here the badge is hidden until there are
+ *     genuine reviews to quote.
  *
  * @package PowPills
  */
@@ -14,57 +24,92 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$powpills_hero_image = get_theme_mod( 'powpills_hero_image', '' );
+// Featured image of the front page, used as the hero background.
+$powpills_hero_image = '';
+$powpills_front_id   = (int) get_option( 'page_on_front' );
 
-$powpills_hero_title = get_theme_mod(
-	'powpills_hero_title',
-	__( 'Your trusted online pharmacy & healthcare store', 'powpills' )
-);
+if ( $powpills_front_id && has_post_thumbnail( $powpills_front_id ) ) {
+	$powpills_hero_image = (string) get_the_post_thumbnail_url( $powpills_front_id, 'full' );
+}
 
-$powpills_hero_text = get_theme_mod(
-	'powpills_hero_text',
-	__( 'Quality-assured products from licensed manufacturers, with transparent pricing and tracked delivery.', 'powpills' )
-);
+/*
+ * Store-wide rating, averaged across products that actually have reviews. Returns an
+ * empty badge when the store has none, instead of inventing a score.
+ */
+$powpills_badge = '';
+
+if ( powpills_has_woocommerce() ) {
+	$powpills_rated = get_posts(
+		array(
+			'post_type'      => 'product',
+			'post_status'    => 'publish',
+			'posts_per_page' => 100,
+			'fields'         => 'ids',
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					'key'     => '_wc_review_count',
+					'value'   => 0,
+					'compare' => '>',
+					'type'    => 'NUMERIC',
+				),
+			),
+		)
+	);
+
+	if ( is_array( $powpills_rated ) && $powpills_rated ) {
+		$powpills_sum   = 0.0;
+		$powpills_count = 0;
+		$powpills_revs  = 0;
+
+		foreach ( $powpills_rated as $powpills_pid ) {
+			$powpills_avg = (float) get_post_meta( (int) $powpills_pid, '_wc_average_rating', true );
+			$powpills_n   = (int) get_post_meta( (int) $powpills_pid, '_wc_review_count', true );
+
+			if ( $powpills_avg > 0 && $powpills_n > 0 ) {
+				$powpills_sum += $powpills_avg * $powpills_n;
+				$powpills_revs += $powpills_n;
+				++$powpills_count;
+			}
+		}
+
+		if ( $powpills_count > 0 && $powpills_revs > 0 ) {
+			$powpills_badge = sprintf(
+				/* translators: 1: average rating, 2: number of reviews. */
+				_n(
+					'Rated %1$s / 5 by %2$s customer',
+					'Rated %1$s / 5 by %2$s customers',
+					$powpills_revs,
+					'powpills'
+				),
+				number_format_i18n( $powpills_sum / $powpills_revs, 1 ),
+				number_format_i18n( $powpills_revs )
+			);
+		}
+	}
+}
+
+// Blog link for the second call to action.
+$powpills_blog = get_post_type_archive_link( 'post' );
+if ( ! $powpills_blog ) {
+	$powpills_posts_page = (int) get_option( 'page_for_posts' );
+	$powpills_blog       = $powpills_posts_page ? (string) get_permalink( $powpills_posts_page ) : '';
+}
 
 /**
- * Trust badges beneath the hero.
- * Icons available: truck, shield-check, headphones, package-check, badge-check.
+ * The four cards under the hero — same icons, titles and subtitles as React.
  */
 $powpills_trust = array(
-	array(
-		'icon'  => 'badge-check',
-		'title' => __( 'Quality assured', 'powpills' ),
-		'sub'   => __( 'Licensed manufacturers', 'powpills' ),
-	),
-	array(
-		'icon'  => 'shield-check',
-		'title' => __( 'Secure', 'powpills' ),
-		'sub'   => __( 'Encrypted checkout', 'powpills' ),
-	),
-	array(
-		'icon'  => 'truck',
-		'title' => __( 'Trackable', 'powpills' ),
-		'sub'   => __( 'Every order tracked', 'powpills' ),
-	),
-	array(
-		'icon'  => 'headphones',
-		'title' => __( '24/7', 'powpills' ),
-		'sub'   => __( 'Real human support', 'powpills' ),
-	),
+	array( 'icon' => 'package-check', 'title' => __( 'Discreet', 'powpills' ), 'sub' => __( 'Plain packaging', 'powpills' ) ),
+	array( 'icon' => 'shield-check', 'title' => __( 'Secure', 'powpills' ), 'sub' => __( 'Encrypted checkout', 'powpills' ) ),
+	array( 'icon' => 'truck', 'title' => __( 'Trackable', 'powpills' ), 'sub' => __( 'Tracked worldwide', 'powpills' ) ),
+	array( 'icon' => 'headphones', 'title' => __( '24/7', 'powpills' ), 'sub' => __( 'Real human support', 'powpills' ) ),
 );
 ?>
 <section class="pp-hero">
 	<div class="pp-container pp-hero__inner">
 
-		<?php
-		/*
-		 * With no hero image the dark scrim rendered over nothing, giving a flat slab of
-		 * near-black green (this is what the live site showed). When there is no image the
-		 * panel uses the brand gradient instead and the scrim is dropped.
-		 */
-		?>
-		<div class="pp-hero__panel<?php echo $powpills_hero_image ? '' : ' pp-hero__panel--plain'; ?>">
-			<?php if ( $powpills_hero_image ) : ?>
+		<div class="pp-hero__panel<?php echo '' !== $powpills_hero_image ? '' : ' pp-hero__panel--plain'; ?>">
+			<?php if ( '' !== $powpills_hero_image ) : ?>
 				<img
 					class="pp-hero__media"
 					src="<?php echo esc_url( $powpills_hero_image ); ?>"
@@ -80,26 +125,30 @@ $powpills_trust = array(
 			<div class="pp-hero__body">
 				<div class="pp-hero__content">
 
-					<?php if ( get_theme_mod( 'powpills_hero_eyebrow', '' ) ) : ?>
+					<?php if ( '' !== $powpills_badge ) : ?>
 						<p class="pp-hero__eyebrow">
-							<?php powpills_the_icon( 'star', '', 14 ); ?>
-							<?php echo esc_html( get_theme_mod( 'powpills_hero_eyebrow', '' ) ); ?>
+							<?php powpills_the_icon( 'star', 'pp-hero__star', 14 ); ?>
+							<?php echo esc_html( $powpills_badge ); ?>
 						</p>
 					<?php endif; ?>
 
-					<h1 class="pp-hero__title"><?php echo esc_html( $powpills_hero_title ); ?></h1>
+					<h1 class="pp-hero__title">
+						<?php esc_html_e( 'Your trusted online pharmacy & healthcare store', 'powpills' ); ?>
+					</h1>
 
-					<p class="pp-hero__text"><?php echo esc_html( $powpills_hero_text ); ?></p>
+					<p class="pp-hero__text">
+						<?php esc_html_e( 'Genuine medicines, supplements and wellness essentials at honest prices — sourced from licensed manufacturers and delivered discreetly to your door.', 'powpills' ); ?>
+					</p>
 
 					<div class="pp-hero__actions">
 						<a class="pp-btn pp-btn--onbrand" href="<?php echo esc_url( powpills_shop_url() ); ?>">
-							<?php esc_html_e( 'Shop all products', 'powpills' ); ?>
+							<?php esc_html_e( 'Shop All Products', 'powpills' ); ?>
 							<?php powpills_the_icon( 'arrow-right', '', 16 ); ?>
 						</a>
 
-						<?php if ( get_option( 'page_for_posts' ) ) : ?>
-							<a class="pp-btn pp-btn--ghost-brand" href="<?php echo esc_url( (string) get_permalink( (int) get_option( 'page_for_posts' ) ) ); ?>">
-								<?php esc_html_e( 'Read health guides', 'powpills' ); ?>
+						<?php if ( '' !== $powpills_blog ) : ?>
+							<a class="pp-btn pp-btn--ghostbrand" href="<?php echo esc_url( $powpills_blog ); ?>">
+								<?php esc_html_e( 'Read Health Guides', 'powpills' ); ?>
 							</a>
 						<?php endif; ?>
 					</div>

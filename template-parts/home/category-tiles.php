@@ -39,9 +39,9 @@ $powpills_cat_icons = array(
 <section class="pp-container pp-section">
 
 	<div class="pp-heading">
-		<h2 class="pp-heading__title"><?php esc_html_e( 'Shop by category', 'powpills' ); ?></h2>
+		<h2 class="pp-heading__title"><?php esc_html_e( 'Shop by Category', 'powpills' ); ?></h2>
 		<p class="pp-heading__subtitle">
-			<?php esc_html_e( 'Find the right range for you', 'powpills' ); ?>
+			<?php esc_html_e( 'Find the right treatment range for you — every product ships discreetly', 'powpills' ); ?>
 		</p>
 	</div>
 

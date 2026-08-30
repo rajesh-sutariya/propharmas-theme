@@ -1,6 +1,6 @@
 # PowPills Storefront — WordPress theme
 
-**Version 3.0.0.** Classic (non-block) WooCommerce theme. The design is ported
+**Version 4.0.0.** Classic (non-block) WooCommerce theme. The design is ported
 from the React / TanStack Start storefront, but **WooCommerce renders the store** —
 products, categories, cart, checkout and account pages are all server-rendered
 PHP, which is what gives you full SEO.
@@ -13,7 +13,7 @@ No Node, no build step, no API keys.
 ## Install
 
 1. wp-admin → **Appearance → Themes → Add New → Upload Theme** → choose
-   `powpills-v3.0-final.zip` → **Install Now** → **Activate**.
+   `powpills-v4.0-final.zip` → **Install Now** → **Activate**.
 2. Install and activate **WooCommerce** if it isn't already.
 3. **Settings → Permalinks** → pick **Post name** → Save. (Do this even if it is
    already selected — it flushes the rewrite rules.)
@@ -29,10 +29,10 @@ No Node, no build step, no API keys.
 View source on your homepage and look for:
 
 ```
-style.css?ver=3.0.0
+style.css?ver=4.0.0
 ```
 
-If it still says `ver=1.3.0` or `ver=2.1.0`, the old copy is active. Delete the
+If it still says `ver=3.0.0` or lower, the old copy is active. Delete the
 old theme under **Appearance → Themes** and re-upload, then hard-refresh
 (Ctrl/Cmd + Shift + R) and clear any caching plugin or Hostinger LiteSpeed cache.
 
@@ -63,6 +63,89 @@ There is **no Customizer panel**. It was removed in v1.2: registering controls
 alongside Elementor and Slider Revolution was producing a white screen on theme
 activation. Contact details and hero copy are edited directly in the template
 files under `template-parts/home/`.
+
+---
+
+## What changed in 4.0
+
+3.0 fixed the plumbing. 4.0 makes the pages actually look like the React site,
+page by page, and adds the four pages that were never ported at all.
+
+### The Compare button, and everything like it
+
+WPC Smart Compare, Smart Wishlist and Smart Quick View attach to WooCommerce's
+add-to-cart and shop-loop hooks, not to templates — so overriding templates never
+removed them. They are gone three ways now:
+
+- `powpills_clear_injected_product_hooks()` empties the eleven hooks those plugins
+  use, on the front end only
+- `content-product.php` no longer fires the shop-loop-item hooks at all
+- `single-product.php` never fires `woocommerce_single_product_summary`
+- a small inline stylesheet hides the handful of buttons that come from shortcodes
+  rather than hooks
+
+Filterable if you want any of it back: `powpills_cleared_product_hooks` and
+`powpills_hidden_plugin_selectors`.
+
+### Single product page, rebuilt to match
+
+The layout now follows `product.$slug.tsx` section by section: `›` breadcrumb,
+square image with dots, ingredient pill, title, stars with count, overview, the
+four spec rows plus Categories; then the price / pack-size / quantity card; the
+four-item assurance strip with React's own wording; **all seven tabs, always**
+(Overview, How It Works, Dosage, Side Effects, Precautions, Reviews, FAQs);
+Product Details beside Customer Reviews; the FAQ accordion; "You May Also Like" as
+a five-across row of compact cards; and the sticky add-to-cart bar.
+
+**Pack sizes are a real button grid.** WooCommerce needs its own `<select>` to
+price and validate a variable product, so the select stays in the form and
+`navigation.js` builds the React grid from its options and drives it. The cart
+still receives a valid variation, and with JavaScript off the select is still there
+and the product is still buyable.
+
+Three tabs that used to vanish now stay put and say what heading to add, because a
+tab strip that changes shape from product to product looks broken.
+
+### Four pages that did not exist
+
+`cart`, `checkout`, `order received` and `my account` had no templates, so they
+rendered in whatever WooCommerce's defaults looked like. All four are now built to
+the React layout while keeping every hook, nonce and field name WooCommerce
+expects — the test suite asserts each of those individually, because that is what
+breaks when a theme re-skins checkout.
+
+Checkout keeps WooCommerce's real fields and gateways rather than copying React's
+form, which only supported bank transfer. That is a deliberate deviation: the React
+version was the weaker one.
+
+### Shop and category are now two different pages
+
+They are two different routes in React (`shop.tsx` and `category.$slug.tsx`) and
+3.0 used the category layout for both, so `/shop` rendered a tinted category hero
+that does not exist in the React design.
+
+### Homepage: two missing sections, and the right order
+
+`PromoBanner` and `GuidesTeaser` were never ported. Both exist now, and
+`front-page.php` renders all thirteen sections in `index.tsx`'s order, with the
+"Popular Products" tab strip and the two named product rows.
+
+### Blog
+
+Both blog templates were approximations. The index now has the Health Guides pill,
+"Advice you can actually act on", the full-width lead card and the three-across
+grid; the article has the tinted header band, the meta row, the two-column body and
+the sticky sidebar with related categories, more guides and the support card.
+
+### Numbers that were invented
+
+Kept from 3.0's approach, extended to the new pages. React computed
+`mrp = unitPrice * 1.5`, so every product claimed a 33% saving against a price that
+never existed; MRP and "You save" now appear only when there is a real sale price.
+The free-shipping figure is read from your WooCommerce shipping zones — React
+hard-coded $199 on the product page while its own cart used $50. The hero's
+"Rated 4.8 / 5 by 10,000+ customers" badge is built from real review data and hidden
+until there is some. The review-score bars count actual reviews.
 
 ---
 
@@ -249,24 +332,29 @@ is gone:
 
 ## What is verified, and what is not
 
-**Verified — 166 automated checks across five suites, all passing.** Templates are
+**Verified — 392 automated checks across seven suites, all passing.** Templates are
 *executed* against a WordPress/WooCommerce stub layer, not merely parsed, so
 runtime faults surface. Notices are promoted to exceptions so nothing passes
 silently.
 
 | Suite | Checks | Covers |
 | --- | --- | --- |
-| `run-tests-safe.php` (WooCommerce on) | 37 | every template renders; heading anchors; JSON-LD; escaping |
-| `run-tests-safe.php` (WooCommerce off) | 20 | store sections hide themselves instead of crashing |
+| `run-tests-safe.php` (WooCommerce on) | 39 | every template renders; heading anchors; JSON-LD; escaping |
+| `run-tests-safe.php` (WooCommerce off) | 22 | store sections hide themselves instead of crashing |
 | `test-woocommerce.php` | 49 | parsers against well-structured product HTML; the three overrides |
-| `test-live-product.php` | 43 | the **actual** HTML of a live propharmas.com product |
+| `test-live-product.php` | 45 | the **actual** HTML of a live propharmas.com product |
 | `test-asset-cleanup.php` | 17 | which stylesheets are dropped and which survive |
+| `test-pages.php` | 73 | cart, checkout, order received, login, shop, blog, article — and the WooCommerce plumbing inside each |
+| `test-react-parity.php` | 147 | React copy, section order, route→template map, plugin removal, CSS and icon coverage |
 
-Also checked: all 28 files present; every PHP file passes `php -l` on PHP 8.4;
-`navigation.js` passes `node --check`; CSS braces balance (594/594) with no
-unterminated declarations; assembled pages have matching open/close tag counts;
-every `get_template_part()` path resolves; every icon reference resolves in the
-`powpills_icon()` allow-list; `Uncategorized` is filtered out of navigation.
+`test-react-parity.php` is the one that keeps this honest. It reads the React source
+and the theme as text and checks that every piece of user-visible copy, all thirteen
+homepage sections in order, every route's template, all 417 `pp-` classes and all 31
+icons line up. A heading that drifts from "How It Works" to "How it works" fails it.
+
+Also checked: every PHP file passes `php -l` on PHP 8.4; `navigation.js` passes
+`node --check`; CSS braces balance (938/938) with no unterminated declarations;
+assembled pages have matching open/close tag counts.
 
 `test-live-product.php` is the one that matters most for this release. It models
 the live product exactly — spec table in the long description, promo box in the

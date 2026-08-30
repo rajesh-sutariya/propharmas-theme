@@ -43,7 +43,7 @@ if ( ! $powpills_reviews ) {
 <section class="pp-container pp-section">
 
 	<div class="pp-heading">
-		<h2 class="pp-heading__title"><?php esc_html_e( 'What our customers say', 'powpills' ); ?></h2>
+		<h2 class="pp-heading__title"><?php esc_html_e( 'What Our Customers Say', 'powpills' ); ?></h2>
 	</div>
 
 	<div class="pp-testimonials">
@@ -69,7 +69,7 @@ if ( ! $powpills_reviews ) {
 					?>
 					<span>
 						<span class="pp-quote__name"><?php echo esc_html( $powpills_review->comment_author ); ?></span>
-						<span class="pp-quote__role"><?php esc_html_e( 'Verified buyer', 'powpills' ); ?></span>
+						<span class="pp-quote__role"><?php esc_html_e( 'Verified Buyer', 'powpills' ); ?></span>
 					</span>
 				</figcaption>
 			</figure>
